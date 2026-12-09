@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="ChronoCraft - A futuristic neon digital clock.">
+
+    <title>ChronoCraft | Neon Digital Clock</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript will be connected on Day 2 -->
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div class="brand">
+                <div class="brand-icon">◷</div>
+
+                <div class="brand-info">
+                    <h1>Chrono<span>Craft</span></h1>
+                    <p>PRECISION IN EVERY SECOND</p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span>LIVE SYSTEM</span>
+            </div>
+
+        </header>
+
+
+        <!-- Main Clock Section -->
+        <section class="clock-section">
+
+            <div class="section-label">
+                <span class="label-line"></span>
+                <p>YOUR PERSONAL TIME EXPERIENCE</p>
+                <span class="label-line"></span>
+            </div>
+
+
+            <!-- Clock Card -->
+            <div class="clock-card">
+
+                <div class="card-top">
+
+                    <div class="clock-heading">
+                        <span class="heading-icon">◈</span>
+                        <span>LOCAL TIME</span>
+                    </div>
+
+                    <div class="clock-status">
+                        <span class="status-dot"></span>
+                        <span>ACTIVE</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Digital Clock -->
+                <div class="clock-display">
+
+                    <div class="time-wrapper">
+
+                        <span class="time-digit" id="hours">
+                            00
+                        </span>
+
+                        <span class="time-separator">:</span>
+
+                        <span class="time-digit" id="minutes">
+                            00
+                        </span>
+
+                        <span class="time-separator">:</span>
+
+                        <span class="time-digit seconds" id="seconds">
+                            00
+                        </span>
+
+                    </div>
+
+                    <div class="period" id="period">
+                        AM
+                    </div>
+
+                </div>
+
+
+                <!-- Date -->
+                <div class="date-display">
+
+                    <span class="calendar-icon">▦</span>
+
+                    <p id="current-date">
+                        WEDNESDAY, DECEMBER 09, 2026
+                    </p>
+
+                </div>
+
+
+                <!-- Decorative Divider -->
+                <div class="card-divider"></div>
+
+
+                <!-- Clock Information -->
+                <div class="clock-information">
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            TIME FORMAT
+                        </span>
+
+                        <span class="info-value" id="format-label">
+                            12-HOUR
+                        </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            TIME ZONE
+                        </span>
+
+                        <span class="info-value" id="timezone">
+                            LOCAL
+                        </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            SECONDS
+                        </span>
+
+                        <span class="info-value" id="seconds-status">
+                            ENABLED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Clock Controls -->
+            <div class="controls-section">
+
+                <h2>PERSONALIZE YOUR CLOCK</h2>
+
+                <div class="controls-grid">
+
+                    <button class="control-button" id="format-toggle">
+
+                        <span class="control-icon">◷</span>
+
+                        <span class="control-text">
+                            <strong>Time Format</strong>
+                            <small>Switch 12H / 24H</small>
+                        </span>
+
+                        <span class="control-arrow">↗</span>
+
+                    </button>
+
+
+                    <button class="control-button" id="seconds-toggle">
+
+                        <span class="control-icon">◉</span>
+
+                        <span class="control-text">
+                            <strong>Seconds</strong>
+                            <small>Show or hide seconds</small>
+                        </span>
+
+                        <span class="control-arrow">↗</span>
+
+                    </button>
+
+
+                    <button class="control-button" id="theme-toggle">
+
+                        <span class="control-icon">◐</span>
+
+                        <span class="control-text">
+                            <strong>Appearance</strong>
+                            <small>Switch clock theme</small>
+                        </span>
+
+                        <span class="control-arrow">↗</span>
+
+                    </button>
+
+
+                    <button class="control-button" id="timezone-control">
+
+                        <span class="control-icon">◎</span>
+
+                        <span class="control-text">
+                            <strong>Time Zone</strong>
+                            <small>Choose your location</small>
+                        </span>
+
+                        <span class="control-arrow">↗</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                CRAFTED WITH
+                <span class="heart">♥</span>
+                BY CHRONOCRAFT
+            </p>
+
+            <p>© 2026 CHRONOCRAFT. ALL RIGHTS RESERVED.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
