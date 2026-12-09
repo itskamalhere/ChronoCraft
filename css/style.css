@@ -1,0 +1,835 @@
+
+/* =========================================
+   1. GOOGLE-FREE FONT & GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg-primary: #070B18;
+    --bg-secondary: #0D1428;
+    --card-bg: #101A32;
+
+    --cyan: #43E8FF;
+    --purple: #A78BFA;
+    --pink: #F472B6;
+
+    --text-primary: #F1F5FF;
+    --text-secondary: #8795B2;
+
+    --border-color: rgba(115, 145, 200, 0.16);
+
+}
+
+
+/* =========================================
+   2. BODY
+========================================= */
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(68, 80, 190, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(190, 54, 150, 0.12),
+            transparent 35%
+        ),
+        var(--bg-primary);
+
+    color: var(--text-primary);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 20px;
+
+}
+
+
+/* =========================================
+   3. MAIN APPLICATION
+========================================= */
+
+.app-container {
+
+    width: 100%;
+    max-width: 950px;
+
+}
+
+
+/* =========================================
+   4. HEADER
+========================================= */
+
+.top-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 65px;
+
+}
+
+
+.brand {
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+}
+
+
+.brand-icon {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(67, 232, 255, 0.35);
+
+    border-radius: 14px;
+
+    color: var(--cyan);
+
+    font-size: 29px;
+
+    background: rgba(67, 232, 255, 0.07);
+
+    box-shadow:
+        0 0 18px rgba(67, 232, 255, 0.12);
+
+}
+
+
+.brand-info h1 {
+
+    font-size: 23px;
+    letter-spacing: 1px;
+
+}
+
+
+.brand-info h1 span {
+
+    color: var(--cyan);
+
+}
+
+
+.brand-info p {
+
+    margin-top: 4px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.header-status {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 15px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #42E6A4;
+
+    box-shadow:
+        0 0 10px rgba(66, 230, 164, 0.8);
+
+}
+
+
+/* =========================================
+   5. CLOCK SECTION
+========================================= */
+
+.clock-section {
+
+    width: 100%;
+
+}
+
+
+.section-label {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.section-label p {
+
+    font-size: 10px;
+
+    color: var(--text-secondary);
+
+    letter-spacing: 3px;
+
+    text-align: center;
+
+}
+
+
+.label-line {
+
+    width: 35px;
+    height: 1px;
+
+    background: var(--cyan);
+
+    opacity: 0.5;
+
+}
+
+
+/* =========================================
+   6. CLOCK CARD
+========================================= */
+
+.clock-card {
+
+    position: relative;
+
+    padding: 35px 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(22, 36, 68, 0.95),
+            rgba(12, 19, 39, 0.98)
+        );
+
+    border: 1px solid rgba(102, 144, 220, 0.2);
+
+    border-radius: 24px;
+
+    box-shadow:
+
+        0 25px 70px rgba(0, 0, 0, 0.35),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+
+        0 0 35px rgba(67, 232, 255, 0.035);
+
+}
+
+
+.card-top {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+
+.clock-heading {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.heading-icon {
+
+    color: var(--cyan);
+    font-size: 19px;
+
+}
+
+
+.clock-status {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    color: #42E6A4;
+
+}
+
+
+/* =========================================
+   7. DIGITAL TIME DISPLAY
+========================================= */
+
+.clock-display {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 65px 0 30px;
+
+}
+
+
+.time-wrapper {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.time-digit {
+
+    font-size: clamp(65px, 11vw, 112px);
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    letter-spacing: -4px;
+
+    color: var(--cyan);
+
+    text-shadow:
+
+        0 0 10px rgba(67, 232, 255, 0.65),
+
+        0 0 30px rgba(67, 232, 255, 0.35),
+
+        0 0 60px rgba(67, 232, 255, 0.16);
+
+}
+
+
+.time-separator {
+
+    font-size: 75px;
+
+    font-weight: 200;
+
+    color: var(--purple);
+
+    opacity: 0.85;
+
+    text-shadow:
+        0 0 20px rgba(167, 139, 250, 0.7);
+
+}
+
+
+.time-digit.seconds {
+
+    color: var(--pink);
+
+    text-shadow:
+
+        0 0 10px rgba(244, 114, 182, 0.65),
+
+        0 0 30px rgba(244, 114, 182, 0.3);
+
+}
+
+
+.period {
+
+    align-self: center;
+
+    margin-top: 35px;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    color: var(--purple);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   8. DATE DISPLAY
+========================================= */
+
+.date-display {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 40px;
+
+}
+
+
+.calendar-icon {
+
+    font-size: 20px;
+
+    color: var(--purple);
+
+}
+
+
+.date-display p {
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #B6C2DB;
+
+}
+
+
+/* =========================================
+   9. CARD DIVIDER
+========================================= */
+
+.card-divider {
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(130, 158, 210, 0.25),
+            transparent
+        );
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =========================================
+   10. CLOCK INFORMATION
+========================================= */
+
+.clock-information {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.info-item {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+}
+
+
+.info-label {
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.info-value {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: var(--cyan);
+
+}
+
+
+/* =========================================
+   11. CLOCK CONTROLS
+========================================= */
+
+.controls-section {
+
+    margin-top: 45px;
+
+}
+
+
+.controls-section h2 {
+
+    margin-bottom: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.controls-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.control-button {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    background: rgba(17, 29, 54, 0.75);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    text-align: left;
+
+    font-family: inherit;
+
+    transition: 0.3s ease;
+
+}
+
+
+.control-button:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(67, 232, 255, 0.45);
+
+    background: rgba(28, 44, 76, 0.9);
+
+    box-shadow:
+        0 8px 25px rgba(67, 232, 255, 0.08);
+
+}
+
+
+.control-icon {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: rgba(67, 232, 255, 0.08);
+
+    color: var(--cyan);
+
+    font-size: 21px;
+
+}
+
+
+.control-text {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.control-text strong {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.control-text small {
+
+    font-size: 10px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.control-arrow {
+
+    margin-left: auto;
+
+    color: var(--purple);
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 65px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.footer p {
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.heart {
+
+    color: var(--pink);
+
+    text-shadow:
+        0 0 10px rgba(244, 114, 182, 0.7);
+
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+
+        padding: 25px 15px;
+
+    }
+
+    .top-header {
+
+        margin-bottom: 45px;
+
+    }
+
+    .brand-info h1 {
+
+        font-size: 19px;
+
+    }
+
+    .header-status {
+
+        font-size: 8px;
+        padding: 8px 10px;
+
+    }
+
+    .clock-card {
+
+        padding: 25px 15px;
+
+    }
+
+    .clock-display {
+
+        gap: 7px;
+
+        margin: 55px 0 30px;
+
+    }
+
+    .time-wrapper {
+
+        gap: 3px;
+
+    }
+
+    .time-digit {
+
+        font-size: clamp(39px, 10vw, 65px);
+
+        letter-spacing: -2px;
+
+    }
+
+    .time-separator {
+
+        font-size: 45px;
+
+    }
+
+    .period {
+
+        font-size: 11px;
+
+        margin-top: 20px;
+
+    }
+
+    .date-display p {
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .controls-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .footer {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        margin-top: 45px;
+
+    }
+
+}
+
+
+@media (max-width: 360px) {
+
+    .header-status {
+
+        display: none;
+
+    }
+
+    .time-digit {
+
+        font-size: 36px;
+
+    }
+
+    .time-separator {
+
+        font-size: 35px;
+
+    }
+
+    .clock-information {
+
+        gap: 5px;
+
+    }
+
+    .info-label {
+
+        font-size: 8px;
+
+    }
+
+    .info-value {
+
+        font-size: 10px;
+
+    }
+
+}
