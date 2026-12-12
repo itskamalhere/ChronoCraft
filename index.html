@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="ChronoCraft - A futuristic neon digital clock.">
+    <meta name="description" content="ChronoCraft - A futuristic neon digital clock.">
 
     <title>ChronoCraft | Neon Digital Clock</title>
 
@@ -85,12 +83,11 @@
                             00
                         </span>
 
-                        <span class="time-separator">:</span>
+                        <span class="time-separator" id="seconds-separator">:</span>
 
                         <span class="time-digit seconds" id="seconds">
                             00
                         </span>
-
                     </div>
 
                     <div class="period" id="period">
@@ -224,6 +221,45 @@
 
                 </div>
 
+                <!-- Timezone Selection -->
+                <div class="timezone-panel">
+
+                    <label for="timezone-select">
+                        SELECT YOUR TIME ZONE
+                    </label>
+
+                    <select id="timezone-select">
+
+                        <option value="local">Local Time</option>
+
+                        <option value="Asia/Kolkata">
+                            India (IST)
+                        </option>
+
+                        <option value="Asia/Dubai">
+                            Dubai (GST)
+                        </option>
+
+                        <option value="Europe/London">
+                            London
+                        </option>
+
+                        <option value="America/New_York">
+                            New York
+                        </option>
+
+                        <option value="Asia/Tokyo">
+                            Tokyo
+                        </option>
+
+                        <option value="Australia/Sydney">
+                            Sydney
+                        </option>
+
+                    </select>
+
+                </div>
+
             </div>
 
         </section>
@@ -244,6 +280,8 @@
 
     </main>
 
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
 </body>
 
 </html>
