@@ -47,12 +47,14 @@ const timezoneSelect = document.getElementById("timezone-select");
    3. CLOCK SETTINGS
 ========================================= */
 
-let is24Hour = false;
+let is24Hour =
+    localStorage.getItem("chrono-format") === "24";
 
-let showSeconds = true;
+let showSeconds =
+    localStorage.getItem("chrono-seconds") !== "false";
 
-let selectedTimezone = "local";
-
+let selectedTimezone =
+    localStorage.getItem("chrono-timezone") || "local";
 
 /* =========================================
    4. GET TIME PARTS
@@ -228,10 +230,14 @@ formatToggle.addEventListener("click", function () {
 
     is24Hour = !is24Hour;
 
+    localStorage.setItem(
+        "chrono-format",
+        is24Hour ? "24" : "12"
+    );
+
     updateClock();
 
 });
-
 
 /* =========================================
    7. SHOW / HIDE SECONDS
@@ -241,10 +247,14 @@ secondsToggle.addEventListener("click", function () {
 
     showSeconds = !showSeconds;
 
+    localStorage.setItem(
+        "chrono-seconds",
+        showSeconds
+    );
+
     updateClock();
 
 });
-
 
 /* =========================================
    8. DARK / LIGHT THEME
@@ -254,8 +264,15 @@ themeToggle.addEventListener("click", function () {
 
     document.body.classList.toggle("light-theme");
 
-});
+    const isLight =
+        document.body.classList.contains("light-theme");
 
+    localStorage.setItem(
+        "chrono-theme",
+        isLight ? "light" : "dark"
+    );
+
+});
 
 /* =========================================
    9. TIMEZONE SELECTION
@@ -265,10 +282,14 @@ timezoneSelect.addEventListener("change", function () {
 
     selectedTimezone = timezoneSelect.value;
 
+    localStorage.setItem(
+        "chrono-timezone",
+        selectedTimezone
+    );
+
     updateClock();
 
 });
-
 
 /* =========================================
    10. TIMEZONE BUTTON
@@ -280,12 +301,36 @@ timezoneControl.addEventListener("click", function () {
 
 });
 
+// =========================================
+// RESTORE SAVED SETTINGS
+// =========================================
 
-/* =========================================
-   11. START DIGITAL CLOCK
-========================================= */
+// Restore saved theme
 
-// Display time immediately
+if (localStorage.getItem("chrono-theme") === "light") {
+
+    document.body.classList.add("light-theme");
+
+}
+
+themeToggle.textContent =
+    document.body.classList.contains("light-theme")
+        ? "Dark Mode"
+        : "Light Mode";
+
+
+// Restore saved timezone
+
+const validTimezones = Array.from(timezoneSelect.options)
+    .map(option => option.value);
+
+if (!validTimezones.includes(selectedTimezone)) {
+    selectedTimezone = "local";
+}
+
+timezoneSelect.value = selectedTimezone;
+
+// Start clock immediately
 
 updateClock();
 

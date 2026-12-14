@@ -977,3 +977,410 @@ body.light-theme .footer {
     border-color: var(--border-color);
 
 }
+
+
+/* =========================================
+   CHRONOCRAFT - DAY 3
+   PREMIUM UI ANIMATIONS
+========================================= */
+
+
+/* 1. PAGE ANIMATION */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+.app-container {
+    animation: fadeUp 0.8s ease forwards;
+}
+
+
+/* 2. CLOCK CARD GLOW */
+
+@keyframes cardGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.35),
+            0 0 20px rgba(67, 232, 255, 0.04);
+    }
+
+    50% {
+        box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.35),
+            0 0 35px rgba(67, 232, 255, 0.12);
+    }
+
+}
+
+
+.clock-card {
+    animation: cardGlow 4s ease-in-out infinite;
+}
+
+
+/* 3. NEON TIME EFFECT */
+
+@keyframes neonPulse {
+
+    0%, 100% {
+        text-shadow:
+            0 0 10px rgba(67, 232, 255, 0.65),
+            0 0 30px rgba(67, 232, 255, 0.35);
+    }
+
+    50% {
+        text-shadow:
+            0 0 15px rgba(67, 232, 255, 0.9),
+            0 0 40px rgba(67, 232, 255, 0.55);
+    }
+
+}
+
+
+.time-digit {
+    animation: neonPulse 3s ease-in-out infinite;
+}
+
+
+/* 4. STATUS INDICATOR */
+
+@keyframes statusPulse {
+
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(66, 230, 164, 0.8);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px rgba(66, 230, 164, 0.3);
+    }
+
+}
+
+
+.status-dot {
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+
+/* 5. IMPROVED BUTTON INTERACTION */
+
+.control-button {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.control-button:active {
+    transform: scale(0.97);
+}
+
+.control-button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+
+/* 6. DROPDOWN INTERACTION */
+
+.timezone-panel select {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.timezone-panel select:focus {
+    box-shadow: 0 0 15px rgba(67, 232, 255, 0.15);
+}
+
+
+/* 7. FOOTER EFFECT */
+
+.footer {
+    transition: opacity 0.3s ease;
+}
+
+.footer:hover {
+    opacity: 1;
+}
+
+
+/* 8. LIGHT THEME ANIMATION FIX */
+
+body.light-theme .clock-card {
+    animation: fadeUp 0.5s ease;
+}
+
+body.light-theme .time-digit {
+    animation: none;
+}
+
+
+/* 9. ACCESSIBILITY - REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   CHRONOCRAFT - RESPONSIVE DESIGN
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
+
+
+/* ---------- GLOBAL RESPONSIVE FIX ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+
+/* ---------- LAPTOP & DESKTOP ---------- */
+
+@media screen and (min-width: 1025px) {
+
+    body {
+        padding: 30px;
+    }
+
+    .app-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media screen and (max-width: 1024px) {
+
+    body {
+        padding: 24px;
+    }
+
+    .app-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .clock-card {
+        padding: 35px 25px;
+    }
+
+    .time-digit {
+        font-size: clamp(3rem, 9vw, 6rem);
+    }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .app-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .clock-card {
+        width: 100%;
+        padding: 28px 16px;
+    }
+
+    .time-digit {
+        font-size: clamp(2.5rem, 12vw, 5rem);
+    }
+
+    .clock-display {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    .clock-controls {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    button,
+    select {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .app-container {
+        padding: 0;
+    }
+
+    .clock-card {
+        padding: 24px 12px;
+        border-radius: 18px;
+    }
+
+    .time-digit {
+        font-size: clamp(2rem, 11vw, 3.5rem);
+    }
+
+    .clock-display {
+        gap: 2px;
+    }
+
+    .clock-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .clock-controls button,
+    .clock-controls select {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .timezone-control,
+    .timezone-select {
+        width: 100%;
+    }
+
+    .date-display,
+    #current-date {
+        font-size: 12px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .period {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ---------- EXTRA SMALL MOBILE ---------- */
+
+@media screen and (max-width: 360px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .clock-card {
+        padding: 20px 8px;
+    }
+
+    .time-digit {
+        font-size: clamp(1.8rem, 10vw, 2.5rem);
+    }
+
+    .clock-display {
+        gap: 1px;
+    }
+
+    .clock-controls button,
+    .clock-controls select {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+}
+
+
+/* ---------- LANDSCAPE MOBILE ---------- */
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+    body {
+        padding: 12px;
+    }
+
+    .clock-card {
+        padding: 18px;
+    }
+
+    .time-digit {
+        font-size: clamp(2rem, 8vh, 4rem);
+    }
+
+}
+
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
